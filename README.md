@@ -13,8 +13,10 @@ record exam results and send updates.
 
 Live site: [iskolusyon.dev](https://iskolusyon.dev)
 
-> **Status (Nov 12, 2026):** final defense held Oct 20–23, 2026. The panel's revisions
-> (S1–S8, M1–M5 on the Revision Compliance Form) are built and merged (PRs #51–#59).
+> **Status (December 2026): complete.** Final defense held Oct 20–23, 2026. The panel's
+> revisions (S1–S8, M1–M5) were built and merged (PRs #51–#59), and the panel signed the
+> Revision Compliance Form for both the manuscript and the system. Development is closed.
+> Each revision and the PR that built it: [docs/panel-revisions.md](docs/panel-revisions.md).
 
 ---
 
@@ -149,7 +151,7 @@ From the manuscript's Chapter 3 test plan. ✅ = done, ⬜ = not done yet. Most 
 tests are planned for one dedicated testing phase; results go into Chapter 4.
 
 
-**Progress (Nov 12, 2026):**
+**Final results (December 2026):**
 
 | Testing area | Done |
 |---|---|
@@ -225,6 +227,26 @@ the LGU login removal).
 | #35, #36 | Landing page redesign |
 | #34 | Removed the SMS updates checkbox (email is the agreed channel) |
 | #33 | Security hardening: MFA for console accounts, CSRF tokens, encryption at rest, upload content checks, security headers, Row Level Security |
+
+## Limitations and recommendations
+
+Agreed with the panel and stated in the manuscript (Chapter 1 Delimitations, Chapter 5).
+
+- **No SMS.** Text messages cost about PHP 0.50 each, so the system sends email only. The
+  contact number is for calls from the Guidance Office; applicants without email can apply
+  with help at the GCTCDO.
+- **One-way messaging.** Applicants receive messages and announcements but can't reply in
+  the portal. Two-way messaging is future work.
+- **The entrance exam stays face-to-face, on paper.** The system schedules exam batches and
+  records scores (typed in or imported from CSV); it doesn't run the exam.
+- **OCR assists, staff decide.** OCR doesn't reach 99% accuracy (89.5% agreement in the
+  275-image test), so a document is only "Verified by staff" after a staff Confirm.
+- **Database structure.** The normalized ERD is in the manuscript. The live database was not
+  restructured to match it; doing so is recommended for future versions.
+- **Testing still recommended:** a repeat of the user acceptance test on the current
+  sign-up flow, and compatibility checks on Edge, Firefox, Safari, an iPhone and a tablet.
+- **Free-tier hosting.** The OCR worker on Render sleeps when idle, so the first document
+  after a quiet period takes about a minute. Resend's free plan sends up to 100 emails a day.
 
 ## Running it locally
 
